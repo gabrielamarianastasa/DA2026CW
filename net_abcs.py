@@ -1,5 +1,7 @@
 from abc import ABC, abstractmethod
 """3.3.1.1"""
+from collections.abc import Sequence
+"""3.3.1.2"""
 
 class IValueObject(ABC):
 
@@ -18,3 +20,6 @@ class IValueObject(ABC):
     @abstractmethod
     def value(self, val: float) -> None:
         """sets the floating-point value stored in this  object"""
+
+class IValueObjectArray(Sequence):
+    """new abstract base calss that extends class collection.abc.Sequence"""
