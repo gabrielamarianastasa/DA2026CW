@@ -1,11 +1,13 @@
 from net_abcs import IValueObject
+from net_abcs import IValueObject, IValueObjectArray
+
 
 class ValueObject(IValueObject):
 	def __init__(self, value: float= 0.0, parent: object = None) -> None:
 	    """ we initialize the value to 0.00 as a floating point"""
-		    self._value: float = 0.00
-		    self._parent: object = parent
-		    self.value = value
+	    self._value: float = 0.0
+	    self._parent: object = parent
+	    self.value = value
 
 @property
 def parent(self) -> object:
@@ -20,6 +22,25 @@ def value(self) -> float:
 @value.setter
 def value(Self, val: float) -> None:
 	"""sets the floating point value"""
+self.value  = float
 
-	self.value  = float
-		
+
+class ValueObjectArray(IValueObject):
+	def __init__(self, items):
+	    """initialise the array from a collection of items"""		
+	self._items= []
+	for item in items:
+			if isinstance(item, IValueObject):
+				self._items.append(item)
+			else:	
+				self._items.append(ValueObject(item))
+	def __len__(self, entra=0):
+		"""returns the number of stored items"""
+		return len(self._items)
+	
+	def __getitem__(self, index: int):
+		"""returns the item at index"""
+		if index <0:
+			return self._items[index + 1]
+		return self._items[index]
+	
