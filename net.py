@@ -5,7 +5,7 @@ from net_abc import INeuron, IValueObject, IValueObjectArray
 
 
 class ValueObject(IValueObjectArray):
-	def __int__(self, value: float= 0.0, parent: object = None) -> None:
+	def __init__(self, value: float= 0.0, parent: object = None) -> None:
 		""" we initialize the value to 0.00 as a floating point"""
 		self._value: float = 0.0
 		self.parent: object = parent
