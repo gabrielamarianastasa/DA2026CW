@@ -4,12 +4,12 @@ from collection.abc import Callable
 from net_abc import INeuron, IValueObject, IValueObjectArray
 
 
-class ValueObject(IValueObject):
-	def __init__(self, value: float= 0.0, parent: object = None) -> None:
-	    """ we initialize the value to 0.00 as a floating point"""
-	    self._value: float = 0.0
-	    self._parent: object = parent
-	    self.value = value
+class ValueObject(IValueObjectArray):
+	def __int__(self, value: float= 0.0, parent: object = None) -> None:
+		""" we initialize the value to 0.00 as a floating point"""
+		self._value: float = 0.0
+		self.parent: object = parent
+		self.value = value
 
 @property
 def parent(self) -> object:
@@ -22,60 +22,61 @@ def value(self) -> float:
 	return self._value
 
 @value.setter
-def value(Self, val: float) -> None:
-	"""sets the floating point value"""
-self.value  = float
-
+def value(self, val: float) -> None:
+	""" sets the floating point value"""
+	self.value = float
 
 class ValueObjectArray(IValueObject):
-	def __init__(self, items):
-	    """initialise the array from a collection of items"""		
-	self._items= []
-	for item in items:
-			if isinstance(item, IValueObject):
-				self._items.append(item)
-			else:	
-				self._items.append(ValueObject(item))
-	def __len__(self, entra=0):
-		"""returns the number of stored items"""
-		return len(self._items)
-	
-	def __getitem__(self, index: int):
-		"""returns the item at index"""
-		if index <0:
-			return self._items[index + 1]
-		return self._items[index]
+    def __init__(self, items):
+        """Initialise the array from a collection of items."""
+        self.items = []
+        self._items = []
+        for item in items:
+            if isinstance(item, IValueObject):
+                self._items.append(item)
+            else:
+                self._items.append(ValueObject(item))
+
+    def __len__(self, entra=0):
+        """Return the number of stored items."""
+        return len(self._items)
+
+    def __getitem__(self, index: int):
+        """Return the item at index."""
+        if index < 0:
+            return self._items[index + 1]
+        return self._items[index]
 
 class Neuron(INeuron):
 	"""concret neuron class"""
 	
-	def __init__(
-		self,
-		inputs: IValueObjectArray,
-		activation_function: Callable[[float], float],
-		name: str,
-	 ) -> None:
-		
-"""sets up the neuron inputs"""
-	
-	self._name: str = name
-	self._inputs: IValueObjectArray = inputs
-	zero_weights = [ValueObject(0.0) for _ in range(len(inputs))]
-	self._weights; IValueObjectArray = ValueObjectArray(*zero_weights)
-	self.bias: IValueObject = ValueObject(0.0)
-	self._activation_function: CAllanle[[float], float] = activation_function
-	self._output: IVAlueObject = ValueObject(0.0)
+def __init__(
+        self,
+        inputs: IValueObjectArray,
+        activation_function: Callable[[float], float],
+        name: str,
+    ) -> None:
+        
+        self._name: str = name
+        self._inputs: IValueObjectArray = inputs
+        zero_weights = [ValueObject(0.0) for _ in range(len(inputs))]
+        self._weights: IValueObjectArray = ValueObjectArray(*zero_weights)
+        self._bias: IValueObject = ValueObject(0.0)
+        self._activation_function: Callable[[float], float] = activation_function
+        self._output: IValueObject = ValueObject(0.0, parent=self)
 
 @property
 def name(self) -> str:
-	return self._name
-
-@propery
-def inputs(self) -> IVAlueObjectArray:
-	returns self._inputs
+        """Return the name of the neuron."""
+        return self._name
 
 @property
-def weights(self) -> IValueObkectArray:
+def inputs(self) -> IValueObjectArray:
+        """Return the inputs of the neuron."""
+        return self._inputs
+
+@property
+def weights(self) -> IValueObjectArray:
 	return self._weights
 
 @property
