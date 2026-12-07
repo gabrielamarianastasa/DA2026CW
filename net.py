@@ -1,7 +1,7 @@
 from net_abcs import IValueObject
 from net_abcs import IValueObject, IValueObjectArray
-from collection.abc import Callable
-from net_abc import INeuron, IValueObject, IValueObjectArray
+from collections.abc import Callable
+from net_abcs import INeuron, IValueObject, IValueObjectArray
 
 
 class ValueObject(IValueObjectArray):
