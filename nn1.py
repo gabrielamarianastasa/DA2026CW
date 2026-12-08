@@ -28,3 +28,16 @@ print("input 5.5 -> output:", neuron_a.output.value)
 net_inputs[0].value = 10.1
 neuron_a()
 print("input 5.5 -> output:", neuron_a.output.value)
+
+"""
+If the weight is -1.5 and the bias is 5.5, the negative weight flips the
+relationship so a bigger input pulls the score down instead of up. With a bias
+of 5.5, an input of 0.0 gives a starting total of 5.5 before the activation
+function runs.
+
+e.g
+input 0.0:  (0.0 * -1.5) + 5.5  = 5.5
+input 5.5:  (5.5 * -1.5) + 5.5  = -2.75
+input 10.1: (10.1 * -1.5) + 5.5 = -9.65 
+
+"""
