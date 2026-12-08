@@ -1,4 +1,4 @@
-def indentiy(x: float) -> float:
+def identity(x: float) -> float:
     """returns the input value unchanged as a floating point number"""
     return float(x)
 
